@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Aula Web</title>
+  <link rel="stylesheet" href="css.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">Aula Web</div>
+    <a id="accountLink" class="account-chip" href="registro.html" aria-label="Acceso de usuario">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"></path>
+      </svg>
+      <span id="accountLabel">Registro</span>
+    </a>
+  </header>
+
+  <main class="page-wrap">
+    <section class="form-card">
+      <h1>Iniciar sesion</h1>
+      <p class="subtitle">Accede con tu correo y contrasena.</p>
+
+      <form id="loginForm" novalidate>
+        <label for="email">Correo electronico</label>
+        <div class="field-wrap">
+          <span class="input-icon">@</span>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="ejemplo@dominio.com"
+            pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$"
+            required
+          >
+        </div>
+
+        <label for="password">Contrasena</label>
+        <div class="field-wrap">
+          <span class="input-icon">#</span>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            placeholder="Introduce tu contrasena"
+            minlength="8"
+            required
+          >
+          <button class="toggle-btn" type="button" data-toggle="password">Mostrar</button>
+        </div>
+
+        <button class="primary-btn" type="submit">Entrar</button>
+      </form>
+      <p id="loginMsg" class="form-feedback" aria-live="polite"></p>
+
+      <p class="switch-text">No tienes cuenta? <a href="registro.html">Crear cuenta</a></p>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDlf5qxlAukQUhqBrYiPl0LDlZ0IYkmt4k",
+      authDomain: "formularios-21da2.firebaseapp.com",
+      projectId: "formularios-21da2",
+      storageBucket: "formularios-21da2.firebasestorage.app",
+      messagingSenderId: "1062617919860",
+      appId: "1:1062617919860:web:db16f1a48ea8dcac9abc21"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const toggleBtn = document.querySelector('[data-toggle="password"]');
+    const passwordInput = document.getElementById('password');
+    const loginForm = document.getElementById('loginForm');
+    const loginMsg = document.getElementById('loginMsg');
+    const accountLink = document.getElementById('accountLink');
+    const accountLabel = document.getElementById('accountLabel');
+    let allowAutoRedirect = true;
+    let accountTarget = "registro.html";
+
+    const showMsg = (text, isError = false) => {
+      loginMsg.textContent = text;
+      loginMsg.classList.toggle('error', isError);
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      const hidden = passwordInput.type === 'password';
+      passwordInput.type = hidden ? 'text' : 'password';
+      toggleBtn.textContent = hidden ? 'Ocultar' : 'Mostrar';
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        accountTarget = "sitio-principal.html";
+        accountLink.href = accountTarget;
+        accountLabel.textContent = "Principal";
+        if (allowAutoRedirect) {
+          window.location.href = "sitio-principal.html";
+        }
+      } else {
+        accountTarget = "registro.html";
+        accountLink.href = accountTarget;
+        accountLabel.textContent = "Registro";
+      }
+    });
+
+    accountLink.addEventListener("click", (event) => {
+      event.preventDefault();
+      window.location.href = accountTarget;
+    });
+
+    loginForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!loginForm.checkValidity()) {
+        loginForm.classList.add('was-validated');
+        return;
+      }
+
+      try {
+        showMsg("");
+        allowAutoRedirect = false;
+        const email = document.getElementById('email').value.trim();
+        const password = passwordInput.value;
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+
+        await addDoc(collection(db, "accessLogs"), {
+          uid: cred.user.uid,
+          email: cred.user.email,
+          loginAt: serverTimestamp()
+        });
+        window.location.href = "sitio-principal.html";
+      } catch (error) {
+        allowAutoRedirect = true;
+        const readable = error.code ? `${error.code}: ${error.message}` : error.message;
+        showMsg(`Error: ${readable}`, true);
+      }
+
+      loginForm.classList.add('was-validated');
+    });
+  </script>
+</body>
+</html>

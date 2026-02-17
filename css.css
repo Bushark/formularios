@@ -1,0 +1,201 @@
+:root {
+  --bg-1: #f6f8ff;
+  --bg-2: #e5eeff;
+  --card: #ffffff;
+  --text: #1b2331;
+  --muted: #5f6d83;
+  --line: #cfd8ea;
+  --brand: #0a66c2;
+  --brand-dark: #084f96;
+  --focus: #2f8fff;
+  --danger: #c51f1f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text);
+  background: linear-gradient(150deg, var(--bg-1), var(--bg-2));
+  min-height: 100vh;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.account-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--text);
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.account-chip svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.page-wrap {
+  padding: 0 1rem 2rem;
+  display: grid;
+  place-items: center;
+}
+
+.form-card {
+  width: min(100%, 540px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: 0 10px 25px rgba(19, 31, 53, 0.08);
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.subtitle {
+  margin: 0.4rem 0 1.1rem;
+  color: var(--muted);
+}
+
+form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+label {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.field-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 0.7rem;
+  color: var(--muted);
+  font-weight: 700;
+  pointer-events: none;
+}
+
+input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem 0.65rem 2rem;
+  font-size: 0.96rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input::placeholder {
+  color: #96a2b8;
+}
+
+input:focus {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px rgba(47, 143, 255, 0.2);
+}
+
+.toggle-btn {
+  position: absolute;
+  right: 0.35rem;
+  border: 0;
+  background: transparent;
+  color: var(--brand);
+  padding: 0.4rem 0.5rem;
+  cursor: pointer;
+  font-size: 0.84rem;
+}
+
+.primary-btn {
+  border: 0;
+  border-radius: 10px;
+  background: var(--brand);
+  color: #fff;
+  padding: 0.72rem 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 0.35rem;
+}
+
+.primary-btn:hover {
+  background: var(--brand-dark);
+}
+
+.legal-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.legal-check input {
+  width: auto;
+  margin-top: 0.2rem;
+  padding: 0;
+}
+
+.switch-text {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.switch-text a {
+  color: var(--brand);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.was-validated input:invalid {
+  border-color: var(--danger);
+}
+
+.form-feedback {
+  min-height: 1.2rem;
+  margin: 0.5rem 0 0;
+  color: var(--brand-dark);
+  font-size: 0.9rem;
+}
+
+.form-feedback.error {
+  color: var(--danger);
+}
+
+@media (max-width: 480px) {
+  .form-card {
+    border-radius: 12px;
+    padding: 1rem;
+  }
+
+  .account-chip span {
+    display: none;
+  }
+}
